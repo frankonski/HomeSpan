@@ -3019,25 +3019,29 @@ void SpanOTA::progress(uint32_t progress, uint32_t total){
 
 void SpanOTA::error(ota_error_t err){
 
+  const char *message;
+
   switch(err){
-  case OTA_AUTH_ERROR:
-    homeSpan.addWebLog(true,"OTA Error[%u]: Authorization Failed",err);
-    break;
-  case OTA_BEGIN_ERROR:
-    homeSpan.addWebLog(true,"OTA Error[%u]: Begin Failed",err);
-    break;
-  case OTA_CONNECT_ERROR:
-    homeSpan.addWebLog(true,"OTA Error[%u]: Connect Failed",err);
-    break;
-  case OTA_RECEIVE_ERROR:
-    homeSpan.addWebLog(true,"OTA Error[%u]: Receive Failed",err);
-    break;
-  case OTA_END_ERROR:
-    homeSpan.addWebLog(true,"OTA Error[%u]: End Failed",err);
-    break;
-  default:
-    homeSpan.addWebLog(true,"OTA Error[%u]: Unknown Error",err);
+    case OTA_AUTH_ERROR:
+      message="Authorization Failed";
+      break;
+    case OTA_BEGIN_ERROR:
+      message="Begin Failed";
+      break;
+    case OTA_CONNECT_ERROR:
+      message="Connect Failed";
+      break;
+    case OTA_RECEIVE_ERROR:
+      message="Receive Failed";
+      break;
+    case OTA_END_ERROR:
+      message="End Failed";
+      break;
+    default:
+      message="Unknown Error";
   }
+
+  homeSpan.addWebLog(true,"OTA Error[%u]: %s",err,message);
   homeSpan.resetStatus();
 }
 
