@@ -133,6 +133,7 @@ struct HAPClient {
   int notFoundError();           // return 404 error
   int badRequestError();         // return 400 error
   int unauthorizedError();       // return 470 error
+  int sendErrorResponse(const char *response);
 
   // define static methods
     

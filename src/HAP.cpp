@@ -255,49 +255,29 @@ void HAPClient::processRequest(){
 //////////////////////////////////////
 
 int HAPClient::notFoundError(){
-
-  char s[]="HTTP/1.1 404 Not Found\r\n\r\n";
-  LOG2("\n>>>>>>>>>> ");
-  LOG2(client.remoteIP());
-  LOG2(" >>>>>>>>>>\n");
-  LOG2(s);
-  client.print(s);
-  LOG2("------------ SENT! --------------\n");
-  
-  delay(1);
-  client.stop();
-
-  return(-1);
+  return(sendErrorResponse("HTTP/1.1 404 Not Found\r\n\r\n"));
 }
 
 //////////////////////////////////////
 
 int HAPClient::badRequestError(){
-
-  char s[]="HTTP/1.1 400 Bad Request\r\n\r\n";
-  LOG2("\n>>>>>>>>>> ");
-  LOG2(client.remoteIP());
-  LOG2(" >>>>>>>>>>\n");
-  LOG2(s);
-  client.print(s);
-  LOG2("------------ SENT! --------------\n");
-  
-  delay(1);
-  client.stop();
-
-  return(-1);
+  return(sendErrorResponse("HTTP/1.1 400 Bad Request\r\n\r\n"));
 }
 
 //////////////////////////////////////
 
 int HAPClient::unauthorizedError(){
+  return(sendErrorResponse("HTTP/1.1 470 Connection Authorization Required\r\n\r\n"));
+}
 
-  char s[]="HTTP/1.1 470 Connection Authorization Required\r\n\r\n";
+//////////////////////////////////////
+
+int HAPClient::sendErrorResponse(const char *response){
   LOG2("\n>>>>>>>>>> ");
   LOG2(client.remoteIP());
   LOG2(" >>>>>>>>>>\n");
-  LOG2(s);
-  client.print(s);
+  LOG2(response);
+  client.print(response);
   LOG2("------------ SENT! --------------\n");
   
   delay(1);
