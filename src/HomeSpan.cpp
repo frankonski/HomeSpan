@@ -744,17 +744,19 @@ void Span::processSerialCommand(const char *c){
         totalSize+=part->size;
         LOG0("%1.1s %-16.16s   0x%06lX   %8lu   ",esp_ota_get_running_partition()==part?"*":" ",part->label,part->address,part->size);
         esp_ota_img_states_t state;
+        const char *stateName=nullptr;
         if(ESP_OK==esp_ota_get_state_partition(part,&state)){
           switch(state){
-            case ESP_OTA_IMG_VALID:           LOG0("    VALID"); break;
-            case ESP_OTA_IMG_UNDEFINED:       LOG0("UNDEFINED"); break;
-            case ESP_OTA_IMG_INVALID:         LOG0("  INVALID"); break;
-            case ESP_OTA_IMG_ABORTED:         LOG0("  ABORTED"); break;
-            case ESP_OTA_IMG_PENDING_VERIFY:  LOG0("  PENDING"); break;
-            default:                          LOG0("      ???");
+            case ESP_OTA_IMG_VALID:          stateName="    VALID"; break;
+            case ESP_OTA_IMG_UNDEFINED:      stateName="UNDEFINED"; break;
+            case ESP_OTA_IMG_INVALID:        stateName="  INVALID"; break;
+            case ESP_OTA_IMG_ABORTED:        stateName="  ABORTED"; break;
+            case ESP_OTA_IMG_PENDING_VERIFY: stateName="  PENDING"; break;
+            default:                         stateName="      ???"; break;
           }
+          LOG0(stateName);
         }
-        LOG0("\n");
+        LOG0("%s\n", stateName == nullptr ? "":stateName);
         it=esp_partition_next(it);
       }
       esp_partition_iterator_release(it);
@@ -780,18 +782,20 @@ void Span::processSerialCommand(const char *c){
         LOG0("%-32.32s  %17.17s  %4.4s  %12.12s\n",d,d,d,d);
         for(int i=0;i<n;i++){
           LOG0("%-32.32s  %17.17s  %4ld  ",WiFi.SSID(i).c_str(),WiFi.BSSIDstr(i).c_str(),WiFi.RSSI(i));
+          const char *encryption=nullptr;
           switch(WiFi.encryptionType(i)){
-            case WIFI_AUTH_OPEN:            LOG0("%12.12s","OPEN"); break;
-            case WIFI_AUTH_WEP:             LOG0("%12.12s","WEP"); break;
-            case WIFI_AUTH_WPA_PSK:         LOG0("%12.12s","WPA"); break;
-            case WIFI_AUTH_WPA2_PSK:        LOG0("%12.12s","WPA2"); break;
-            case WIFI_AUTH_WPA_WPA2_PSK:    LOG0("%12.12s","WPA+WPA2"); break;
-            case WIFI_AUTH_WPA2_ENTERPRISE: LOG0("%12.12s","WPA2-EAP"); break;
-            case WIFI_AUTH_WPA3_PSK:        LOG0("%12.12s","WPA3"); break;
-            case WIFI_AUTH_WPA2_WPA3_PSK:   LOG0("%12.12s","WPA2+WPA3"); break;
-            case WIFI_AUTH_WAPI_PSK:        LOG0("%12.12s","WAPI"); break;
-            default:                        LOG0("%12.12s","UNKNOWN");
+            case WIFI_AUTH_OPEN:            encryption="OPEN"; break;
+            case WIFI_AUTH_WEP:             encryption="WEP"; break;
+            case WIFI_AUTH_WPA_PSK:         encryption="WPA"; break;
+            case WIFI_AUTH_WPA2_PSK:        encryption="WPA2"; break;
+            case WIFI_AUTH_WPA_WPA2_PSK:    encryption="WPA+WPA2"; break;
+            case WIFI_AUTH_WPA2_ENTERPRISE: encryption="WPA2-EAP"; break;
+            case WIFI_AUTH_WPA3_PSK:        encryption="WPA3"; break;
+            case WIFI_AUTH_WPA2_WPA3_PSK:   encryption="WPA2+WPA3"; break;
+            case WIFI_AUTH_WAPI_PSK:        encryption="WAPI"; break;
+            default:                        encryption="UNKNOWN"; break;
           }
+          LOG0("%12.12s",encryption);
           if(bssidNames.count(WiFi.BSSIDstr(i).c_str()))
             LOG0("   \"%s\"",bssidNames[WiFi.BSSIDstr(i).c_str()].c_str());
           LOG0("\n");
